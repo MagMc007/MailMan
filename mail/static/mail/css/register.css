@@ -1,5 +1,5 @@
 body {
-    background-image: url(./images/bg.jpg);
+    background-image: url(../images/bg.jpg);
     background-size: cover;
     background-position: center;
 
@@ -51,3 +51,7 @@ a {
     color: rgb(144, 181, 64);
 }
 
+a:hover {
+    color: white;
+    
+}

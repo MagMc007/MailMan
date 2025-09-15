@@ -1,0 +1,75 @@
+body {
+    height: 100vh;
+    width: 100vw;
+    margin: 0px;
+    padding: 0px;
+}
+
+
+.container {
+    margin: 0px;
+    padding: 0px;
+
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+}  
+
+
+.sidebar {
+    margin: 0px;
+    padding: 0px;
+
+    height: 100vh;
+    width: 25vw;
+
+    background-color: rgb(210, 108, 108);
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+#compose-view {
+    display: none;
+}
+.content {
+    margin: 0px;
+    padding: 0px;
+
+    height: 100vh;
+    width: 75vw;
+
+    background-color: rgb(95, 95, 190);
+    flex-shrink: 0;
+    overflow-y: scroll;
+}
+
+.name {
+    background-color: rgb(225, 231, 231);
+    width: 100%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.name img {
+   object-fit: contain;
+   object-position:center;
+   height: 70%;
+}
+
+.nav {
+    background-color: bisque;
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+    
+}
+
+
+

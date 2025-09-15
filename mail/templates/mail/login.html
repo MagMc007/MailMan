@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block style %}
- <link rel="stylesheet" href="{% static 'mail/register.css' %}">
+    <link rel="stylesheet" href="{% static 'mail/css/register.css' %}">
 {% endblock %}
 
 
@@ -13,9 +13,10 @@
     
 
     {% if message %}
-        <div>{{ message }}</div>
+        <div class="alert alert-primary" role="alert">{{ message }}</div>
     {% endif %}
 
+    
     <form action="{% url 'login' %}" method="post">
         {% csrf_token %}
         <div class="form-group">
@@ -29,4 +30,7 @@
 
     Don't have an account? <a href="{% url 'register' %}">Register here.</a>
 
+{% endblock %}
+{% block script %}
+    <script src="{% static 'mail/js/message.js' %}"></script>
 {% endblock %}
