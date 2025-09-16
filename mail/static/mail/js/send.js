@@ -1,4 +1,4 @@
-import { load_mailbox } from './inbox.js'
+import { load_mailbox } from './mailbox.js'
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("#compose-form");
