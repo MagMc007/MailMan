@@ -140,6 +140,7 @@ span {
     align-items: center;
     margin: 8px 0;
     background-color: rgb(213, 220, 220);
+    border: 1px solid rgb(214, 214, 214);
 
 }
 
@@ -168,3 +169,27 @@ span {
     width: 30%;
     height: 100%;
 }
+
+.read {
+    background-color: white;
+}
+
+.info-container {
+    width: 100%;
+    padding-top: 10px;
+    margin-top: 30px;
+    padding-left: 50px;
+    border-radius: 10px;
+    background-color: rgb(232, 233, 234);
+}
+
+.message-container {
+    background-color: rgb(232, 233, 234);
+    min-height: 100px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-top: 10px;
+    border-radius: 10px;
+}
+
+

@@ -1,13 +1,17 @@
 // fetch the data for each and display using load
 export async function loadData(id) {
+    
     try {
-        // fetch the response
-        const response = await fetch(`emails/${id}`);
-        // convert response to data
-        const data = await response.json();
-        if (data) {
-            return data;
+        if (id !== 'compose'){
+            // fetch the response
+            const response = await fetch(`emails/${id}`);
+            // convert response to data
+            const data = await response.json();
+            if (data) {
+                return data;
+            }
         }
+        
         }
     catch (error) {
             console.log(error);
@@ -22,6 +26,7 @@ export function load_mailbox(mailbox) {
     // Show the mailbox and hide other views
     document.querySelector('#emails-view').style.display = 'block';
     document.querySelector('#compose-view').style.display = 'none';
+    document.querySelector('#detail-view').style.display = 'none';
     document.querySelector('.header-container').innerHTML =  `<h3>${mailbox.charAt(0).toUpperCase() + mailbox.slice(1)}</h3>`;
 
     // fetch the data 
@@ -32,10 +37,21 @@ export function load_mailbox(mailbox) {
             const datas = await loadData(id);
             if (datas) {
                 const emailsView = document.querySelector('.emails-contents');
+
+                
                 // clear out any html
                 emailsView.innerHTML = '';
 
-                datas.forEach( data => {
+                datas.forEach(data => {
+                    // set its background
+                    let read;
+                    if (data.read) {
+                         read = 'read';
+                    }else {
+                        read = '';
+                    }
+
+                    
                     // get the user
                     let nameLine;
 
@@ -50,22 +66,19 @@ export function load_mailbox(mailbox) {
                     emailsView.insertAdjacentHTML(
                     'beforeend',
                     `
-                    <div class="data-container"  id="${data.id}">
+                    <div class="data-container ${read}"  id="${data.id}">
                         <div class="name-container">
                         ${nameLine}</div>
                         <div class="body-container">${data.subject}</div>
                         <div class="date-container">${data.timestamp}</div>
                     </div>
-                    `)  
+                    `) 
+
+                     
 
                 })
             }
         })
     })
     
-
-    
-    
-
-
 }
