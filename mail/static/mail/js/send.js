@@ -21,22 +21,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 try {
                     const response = await fetch('/emails', {
-                    method: 'POST',
-                    body: JSON.stringify(
-                        objToSend
-                    )
-                })
+                        method: 'POST',
+                        body: JSON.stringify(
+                            objToSend
+                        )
+                    })
                 const data = await response.json();
 
                 // if response is 201 load_mailbox
                 if (response.status === 201) {
-                    console.log("succes");
                     load_mailbox('inbox');
                 }
                 else if (response.status === 400) {
-                    console.log("failed");
-                }
-                console.log(data.message);
+                    form.insertAdjacentHTML(
+                        'beforeend', 
+                        `<div class="alert alert-danger">${data.error}</div>`
+                    );
+                    }
+
+                    setTimeout(() => {
+                        document.querySelector('.alert').style.display = 'none'
+                    }, 5000);
                 }
                 catch (error){
                      console.log(error);
