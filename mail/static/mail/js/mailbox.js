@@ -14,6 +14,7 @@ export async function loadData(id) {
         }
 }
 
+const currentUser = document.querySelector('#user-email').innerText.trim();
 
 export function load_mailbox(mailbox) {
   
@@ -31,18 +32,32 @@ export function load_mailbox(mailbox) {
             console.log(datas);
 
             if (datas) {
-                const emailsView = document.querySelector('#emails-view');
+                const emailsView = document.querySelector('.emails-contents');
+                // clear out any html
+                emailsView.innerHTML = '';
+
                 datas.forEach( data => {
+                    // get the user
+                    let nameLine;
+
+                    if (data.sender === currentUser) {
+                        // sent this email
+                        nameLine = `To: ${data.recipients[0]}`;
+                    } else {
+                        // received this email
+                        nameLine = `From: ${data.sender}`;
+                    }
+                    // load it with fetched data in html
                     emailsView.insertAdjacentHTML(
                     'beforeend',
                     `
                     <div class="data-container" id="${data.id}">
-                        <div class="name-container">To: ${data.recipients[0]}</div>
+                        <div class="name-container">
+                        ${nameLine}</div>
                         <div class="body-container">${data.subject}</div>
                         <div class="date-container">${data.timestamp}</div>
                     </div>
-                    `
-                    );  
+                    `)  
                 })
             }
         })
