@@ -10,7 +10,12 @@
         <div class="name">
             <img src="{% static 'mail/images/logo.png' %}" alt="">
             <span>MailMan</span>
+            
         </div>
+        <div class="user" id="user">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ request.user.username }}</span>
+            </div>
         <div class="nav">
             <div class="nav-item">
             <div class="item" id="compose">
@@ -21,11 +26,11 @@
                 <i class="bi bi-inboxes-fill"></i>
                 <span>Inbox</span>
             </div>
-            <div class="item" id="archive">
+            <div class="item" id="sent">
                 <i class="bi bi-send"></i>
                 <span>Sent</span>
             </div>
-            <div class="item" id="archive">
+            <div class="item" id="archived">
                 <i class="bi bi-file-earmark-zip"></i>
                 <span>Archive</span>
             </div>
@@ -39,6 +44,7 @@
 
     <div class="content">
         <div id="emails-view">
+
         </div>
 
         <div id="compose-view">
@@ -47,21 +53,24 @@
                 <div class="form-group">
                     From: <input disabled class="form-control" value="{{ request.user.email }}">
                 </div>
-                <div class="form-group">
-                    To: <input id="compose-recipients" class="form-control">
+                <div class="form-group ">
+                    To: <input autocomplete="off" required id="compose-recipients" class="form-control to">
                 </div>
                 <div class="form-group">
-                    <input class="form-control" id="compose-subject" placeholder="Subject">
+                    <input autocomplete="off" required class="form-control subject" id="compose-subject" placeholder="Subject">
                 </div>
-                <textarea class="form-control" id="compose-body" placeholder="Body"></textarea>
-                <input type="submit" class="btn btn-primary"/>
+                <textarea autocomplete="off" required class="form-control body" id="compose-body" placeholder="Body"></textarea>
+                <br>
+                <input type="submit" class="btn btn-primary send" />
             </form>
         </div>
     </div>
 {% endblock %}
 
 {% block script %}
-    <script src="{% static 'mail/js/inbox.js' %}"></script>
+    <script type="module" src="{% static 'mail/js/inbox.js' %}"></script>
     <script src="{% static 'mail/js/message.js' %}"></script>
     <script src="{% static 'mail/js/hover.js' %}"></script>
+    <script type="module" src="{% static 'mail/js/send.js' %}"></script>
+    <script type="module" src="{% static 'mail/js/mailbox.js' %}"></script>
 {% endblock %}
