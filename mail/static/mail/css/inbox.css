@@ -131,6 +131,7 @@ span {
 
 /* fetched data display */
 .data-container{
+    position: relative;
     width: 100%;
     height: 30px;
     border-radius: 5px;
@@ -138,21 +139,27 @@ span {
     justify-content: space-between;
     align-items: center;
     transition: 0.8s;
+    margin: 5px 0;
+    background-color: rgb(213, 220, 220);
 
+}
+
+.header-container {
+    margin-bottom: 15px;
+}
+
+.name-container{
+    width: 30%;
+    height: 100%;
+}
+
+
+.body-container{
+    width: 40%;
+    height: 100%;
 }
 
 .date-container{
     width: 30%;
     height: 100%;
-    background-color: blue;
-}
-.name-container{
-    width: 30%;
-    height: 100%;
-    background-color: rgb(137, 76, 86);
-}
-.body-container{
-    width: 40%;
-    height: 100%;
-    background-color: black;
 }
