@@ -20,17 +20,4 @@ export async function reply(from, to, sub, body, timestamp) {
         'body': document.querySelector('#compose-body').value
     }
 
-    try {
-        const response = await fetch('/emails', {
-            method: 'POST',
-            body: JSON.stringify(
-                objToReply
-            )
-        })
-        // restore 
-        document.querySelector('#compose-recipients').disabled = false;
-        const data = await response.json();
-    }catch (error) {
-        console.log(error);
-    }
 }

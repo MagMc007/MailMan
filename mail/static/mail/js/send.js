@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // if response is 201 load_mailbox
                 if (response.status === 201) {
-                    load_mailbox('inbox');
+                    load_mailbox('sent');
                 }
                 else if (response.status === 400) {
                     form.insertAdjacentHTML(
