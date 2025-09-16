@@ -1,4 +1,4 @@
-import {loadData} from './mailbox.js' 
+import {loadData, load_mailbox} from './mailbox.js' 
 import { reply } from './reply.js'
 import { archive } from './archive.js'
 
@@ -32,7 +32,7 @@ document.addEventListener('click', async (event) => {
         document.querySelector('#compose-view').style.display = 'none';
         const viewContainer = document.querySelector('#detail-view');
         viewContainer.style.display = 'block';
-
+        
         // fill in the inner html
         viewContainer.innerHTML = `
             <div class="info-container">
@@ -49,17 +49,39 @@ document.addEventListener('click', async (event) => {
             <div class="util-container">
             <button class="btn btn-primary reply">Reply</button>
             <button class="btn btn-primary archive">Archive</button>
+            <button class="btn btn-danger archived">Unrchive</button>
             </div>
         `
         const user = document.querySelector('#user-email').innerText.trim();
+
+
         // reply
         document.querySelector('.reply').addEventListener('click', async() => {
             await reply(user, data.sender, data.subject, data.body, data.timestamp)
         });
+
+        // check if mail is archived
+        if (data.archived) {
+            document.querySelector('.archive').style.visibility = 'hidden';
+            document.querySelector('.archived').style.visibility = 'visible';
+        } else {
+            document.querySelector('.archive').style.visibility = 'visible';
+            document.querySelector('.archived').style.visibility = 'hidden';
+        }
+
+
         // archive
         document.querySelector('.archive').addEventListener('click', async() => {
-            await archive(data.id)
+            await archive(data.id, true)
+            load_mailbox('archive')
             console.log('archived')
+        });
+
+        //unarchive
+        document.querySelector('.archived').addEventListener('click', async() => {
+            await archive(data.id, false)
+            load_mailbox('archive')
+            console.log('unarchived')
         });
 
 

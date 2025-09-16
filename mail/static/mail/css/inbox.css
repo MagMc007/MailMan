@@ -99,6 +99,9 @@ body {
     margin-bottom: 10px;
     display: flex;
     align-items: center;
+    border-radius: 5px;
+    padding: 3px;
+    
     
 }
 
@@ -195,3 +198,7 @@ span {
 }
 
 
+.util-container {
+    display: flex;
+    gap: 5px;
+}

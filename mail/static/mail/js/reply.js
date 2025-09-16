@@ -27,6 +27,8 @@ export async function reply(from, to, sub, body, timestamp) {
                 objToReply
             )
         })
+        // restore 
+        document.querySelector('#compose-recipients').disabled = false;
         const data = await response.json();
     }catch (error) {
         console.log(error);
