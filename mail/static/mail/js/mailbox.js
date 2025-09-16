@@ -74,8 +74,6 @@ export function load_mailbox(mailbox) {
                     </div>
                     `) 
 
-                     
-
                 })
             }
         })

@@ -1,4 +1,5 @@
 import {loadData} from './mailbox.js' 
+import { reply } from './reply.js'
 
 // function to mark a mail read
 async function markRead(id) {
@@ -49,7 +50,8 @@ document.addEventListener('click', async (event) => {
             <button class="btn btn-primary archive">Archive</button>
             </div>
         `
-        // change the background
+        document.querySelector('.reply').addEventListener('click', async() => {
+            await reply(data.recipients, data.sender, data.subject, data.body, data.timestamp)})
     }
 });
 

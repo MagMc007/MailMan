@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 'subject': sub.value,
                 'body': body.value
                 }
+                
                 try {
                     const response = await fetch('/emails', {
                     method: 'POST',
