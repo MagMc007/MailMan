@@ -7,12 +7,13 @@ export async function loadData(id) {
         const data = await response.json();
         if (data) {
             return data;
-            }
+        }
         }
     catch (error) {
             console.log(error);
         }
 }
+
 
 const currentUser = document.querySelector('#user-email').innerText.trim();
 
@@ -29,8 +30,6 @@ export function load_mailbox(mailbox) {
         item.addEventListener('click', async () => {
             let id = item.id;
             const datas = await loadData(id);
-            console.log(datas);
-
             if (datas) {
                 const emailsView = document.querySelector('.emails-contents');
                 // clear out any html
@@ -51,13 +50,14 @@ export function load_mailbox(mailbox) {
                     emailsView.insertAdjacentHTML(
                     'beforeend',
                     `
-                    <div class="data-container" id="${data.id}">
+                    <div class="data-container"  id="${data.id}">
                         <div class="name-container">
                         ${nameLine}</div>
                         <div class="body-container">${data.subject}</div>
                         <div class="date-container">${data.timestamp}</div>
                     </div>
                     `)  
+
                 })
             }
         })
