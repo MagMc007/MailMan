@@ -1,5 +1,6 @@
 import {loadData} from './mailbox.js' 
 import { reply } from './reply.js'
+import { archive } from './archive.js'
 
 // function to mark a mail read
 async function markRead(id) {
@@ -51,8 +52,17 @@ document.addEventListener('click', async (event) => {
             </div>
         `
         const user = document.querySelector('#user-email').innerText.trim();
+        // reply
         document.querySelector('.reply').addEventListener('click', async() => {
-            await reply(user, data.sender, data.subject, data.body, data.timestamp)})
+            await reply(user, data.sender, data.subject, data.body, data.timestamp)
+        });
+        // archive
+        document.querySelector('.archive').addEventListener('click', async() => {
+            await archive(data.id)
+            console.log('archived')
+        });
+
+
     }
 });
 

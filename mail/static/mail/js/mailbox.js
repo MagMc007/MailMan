@@ -1,6 +1,5 @@
 // fetch the data for each and display using load
 export async function loadData(id) {
-    
     try {
         if (id !== 'compose'){
             // fetch the response
@@ -38,7 +37,6 @@ export function load_mailbox(mailbox) {
             if (datas) {
                 const emailsView = document.querySelector('.emails-contents');
 
-                
                 // clear out any html
                 emailsView.innerHTML = '';
 
@@ -47,7 +45,7 @@ export function load_mailbox(mailbox) {
                     let read;
                     if (data.read) {
                          read = 'read';
-                    }else {
+                    } else {
                         read = '';
                     }
 
@@ -62,6 +60,9 @@ export function load_mailbox(mailbox) {
                         // received this email
                         nameLine = `From: ${data.sender}`;
                     }
+
+
+
                     // load it with fetched data in html
                     emailsView.insertAdjacentHTML(
                     'beforeend',
