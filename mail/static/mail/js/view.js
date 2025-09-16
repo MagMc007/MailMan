@@ -50,8 +50,9 @@ document.addEventListener('click', async (event) => {
             <button class="btn btn-primary archive">Archive</button>
             </div>
         `
+        const user = document.querySelector('#user-email').innerText.trim();
         document.querySelector('.reply').addEventListener('click', async() => {
-            await reply(data.recipients, data.sender, data.subject, data.body, data.timestamp)})
+            await reply(user, data.sender, data.subject, data.body, data.timestamp)})
     }
 });
 
